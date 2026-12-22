@@ -220,3 +220,9 @@
 
 ### 2026-12-19 (run 50519135622)
 - Monthly issue 2026-12 recreated. No code work. Task 6 + ReflectHelper caching still queued.
+
+## 2026-12-22 (run 51155480466)
+- Tasks: 2, 4, 7. Task 6 still overdue -> do next.
+- ReflectHelper assembly-attribute caching: DROPPED (once-per-assembly cold path; by inspection, not benchmarked).
+- 10 draft perf PRs open (#6,11,15,18,20,23,26,30,33,35): no comments/reviews/check runs.
+- No open Dec monthly issue found; requested a new one.
