@@ -246,3 +246,8 @@
 - 2026-10-05: Run paused new PRs (8+ open, no feedback); created Oct Monthly Activity issue. Verify it landed next run.
 
 - 2026-10-22: Still 10 test-improver PRs open (#8,#10,#13,#17,#19,#22,#25,#28,#32,#34), no feedback/CI. No new PRs; (re)created Oct Monthly Activity issue (search can't see it; verify next run).
+
+## Run 2026-12-22 (tasks 1, 4; 7 not possible)
+- Repo has has_issues=false: never call create_issue (Task 5/7 unavailable until enabled); earlier "issue created" notes were wrong.
+- 10 draft test-improver PRs open, unreviewed. Merge conflicts: #17, #19, #25, #28, #32; PR branches are not fetched locally, so cannot resolve.
+- No new PRs (review queue is large). Next: tasks 2, 3, 6.

@@ -37,3 +37,7 @@
   string `"missing required parameter: method"` with `isError:true` — NOT a thrown error — so
   code that blindly does `response[0].get(field)` will silently get `None` instead of failing
   loudly. Always check `isError` first.
+
+## 2026-12-22
+- If dotnet fails on /run/user/1001: export XDG_RUNTIME_DIR=/tmp/gh-aw/agent/xdg (mkdir -m 700).
+- TestFramework.UnitTests TFMs: net48;net10.0;net11.0 (no net9.0). net10.0 build+run passed; line coverage 88.0% (mstest.testframework).
