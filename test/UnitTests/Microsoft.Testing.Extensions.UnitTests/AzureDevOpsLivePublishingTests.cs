@@ -1350,6 +1350,9 @@ public sealed class AzureDevOpsLivePublishingTests
     }
 
     [TestMethod]
+    // The largest rows each hold several copies of the payload (file, Base64, JSON, decoded bytes).
+    // Running them concurrently can exhaust memory and crash the test host.
+    [DoNotParallelize]
     [DataRow(0L, true)]
     [DataRow(0L, false)]
     [DataRow(34_360_600L, true)]
@@ -1398,6 +1401,9 @@ public sealed class AzureDevOpsLivePublishingTests
         }
 
         Assert.AreEqual(size, uploadedSize);
+
+        // Release this row's large buffers before the next one allocates its own.
+        GC.Collect();
     }
 
     [TestMethod]
