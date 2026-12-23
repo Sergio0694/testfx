@@ -226,3 +226,8 @@
 - ReflectHelper assembly-attribute caching: DROPPED (once-per-assembly cold path; by inspection, not benchmarked).
 - 10 draft perf PRs open (#6,11,15,18,20,23,26,30,33,35): no comments/reviews/check runs.
 - No open Dec monthly issue found; requested a new one.
+
+## 2026-12-23 (run 51421222450)
+- Tasks: 6, 7. PR: AssertionSuccessPathBenchmarks (branch perf-assist/assertion-success-path-benchmarks, 8cf1b3e); all 0 B. Gate verified by fault injection in IsNotNull (0->24 B).
+- Restore needs XDG_RUNTIME_DIR set to a writable temp dir. Run benchmark dll with system /usr/bin/dotnet (repo SDK lacks net10 runtime).
+- Requested 2026-12 monthly issue (none found). Next: Tasks 1, 5, 3; MTP discovery/execution profiling.
