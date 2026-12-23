@@ -141,20 +141,7 @@
   after 4+ runs.
 
 ## Monthly Activity Summary tracking
-- 2026-09-24: Verified via `github issue_read` on individual issue numbers (list_issues/search_issues both
-  return empty results in this sandbox for unknown reasons — reads work fine when the number is known
-  directly) that issues #1-#3 are integrity-filtered, #4-#5 are closed unrelated bug-fix issues, and
-  #6-#24 are ALL pull requests (perf/efficiency/test-improver, all still open, none merged/closed). Issue
-  numbers 25+ do not exist yet (404), confirming NO `[test-improver] Monthly Activity` issue currently
-  exists — prior runs' `create_issue` calls may not have landed, or this is genuinely the first one to
-  land. Created `[test-improver] Monthly Activity 2026-09` this run with full Suggested Actions list
-  (PRs #6-#24 plus the new AssemblyUtilityTests PR) and Run History starting fresh. CONFIRMED WORKAROUND
-  for future runs: `list_issues`/`search_issues` MCP calls appear broken/empty in this environment
-  (returns `totalCount: 0` even for `state: "all"` with no filters) — use `github issue_read` with
-  sequential issue numbers instead to enumerate real issues, or rely on PR-derived issue numbers from
-  `list_pull_requests` (which DOES work) since every PR in this repo is also an "issue" under the GitHub
-  API. Next run: use `issue_read` on issue numbers above the highest known PR number to find the Monthly
-  Activity issue once created, rather than trusting `list_issues`/`search_issues`.
+- Issues are disabled on this repo (has_issues=false): that is why list/search return empty. Skip Tasks 5/7 while disabled.
 
 - 2026-09-26: Added `UILanguageOverrideTests.cs` (9 tests) for
   `src/Platform/Microsoft.Testing.Platform/UILanguageOverride.cs`'s `SetCultureSpecifiedByUser` — a
@@ -251,3 +238,8 @@
 - Repo has has_issues=false: never call create_issue (Task 5/7 unavailable until enabled); earlier "issue created" notes were wrong.
 - 10 draft test-improver PRs open, unreviewed. Merge conflicts: #17, #19, #25, #28, #32; PR branches are not fetched locally, so cannot resolve.
 - No new PRs (review queue is large). Next: tasks 2, 3, 6.
+
+## Run 2026-12-23 (task 2)
+- has_issues still false. Same 10 draft PRs open, 0 comments; no new PR (review queue).
+- CrashDump file-name helpers are NOT a gap: BuildDumpFileNameRegexPattern is tested in CrashDumpTests.cs and CrashDumpMutationTests.cs (Extensions.UnitTests). Search for member names, not only type names, before calling something untested.
+- Last run per task: 1=12-22, 2=12-23, 4=12-22.
