@@ -231,3 +231,8 @@
 - Tasks: 6, 7. PR: AssertionSuccessPathBenchmarks (branch perf-assist/assertion-success-path-benchmarks, 8cf1b3e); all 0 B. Gate verified by fault injection in IsNotNull (0->24 B).
 - Restore needs XDG_RUNTIME_DIR set to a writable temp dir. Run benchmark dll with system /usr/bin/dotnet (repo SDK lacks net10 runtime).
 - Requested 2026-12 monthly issue (none found). Next: Tasks 1, 5, 3; MTP discovery/execution profiling.
+
+## 2026-12-24 (run 51654181571)
+- ROOT CAUSE of "vanishing" Monthly Activity issue: repo has `has_issues: false`. Don't call create_issue; report via noop/report_missing_tool until issues are enabled. Task 5 is N/A meanwhile.
+- 11 open draft perf PRs (#6,11,15,18,20,23,26,30,33,35,37), none with comments; #37 has no check runs. Hold new micro-opt PRs until some are reviewed.
+- `./build.sh` (Debug) re-validated: 0 errors, ~5 min.
