@@ -243,3 +243,8 @@
 - has_issues still false. Same 10 draft PRs open, 0 comments; no new PR (review queue).
 - CrashDump file-name helpers are NOT a gap: BuildDumpFileNameRegexPattern is tested in CrashDumpTests.cs and CrashDumpMutationTests.cs (Extensions.UnitTests). Search for member names, not only type names, before calling something untested.
 - Last run per task: 1=12-22, 2=12-23, 4=12-22.
+
+## Run 2026-12-24 (tasks 4, 6)
+- has_issues still false (Task 5/7 skipped). Same 10 draft [test-improver] PRs, 0 comments; no new PR.
+- Task 6: infra adequate (coverage.config generation, Cobertura merge/publish in Azure Pipelines, weekly Stryker + mutation-test-improver). No proposal; don't recheck soon.
+- Last run per task: 1=12-22, 2=12-23, 4=12-24, 6=12-24. Task 3 waits for review queue to shrink.
