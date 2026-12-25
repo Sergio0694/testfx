@@ -248,3 +248,8 @@
 - has_issues still false (Task 5/7 skipped). Same 10 draft [test-improver] PRs, 0 comments; no new PR.
 - Task 6: infra adequate (coverage.config generation, Cobertura merge/publish in Azure Pipelines, weekly Stryker + mutation-test-improver). No proposal; don't recheck soon.
 - Last run per task: 1=12-22, 2=12-23, 4=12-24, 6=12-24. Task 3 waits for review queue to shrink.
+
+## Run 2026-12-25 (Tasks 4, 2)
+- 10 draft [test-improver] PRs (#8..#34) still open, no new activity; #17 #19 #25 #28 #32 dirty (branches not local). No new PR (queue full). Issues disabled.
+- Task 2 candidate (name-search only, verify indirect coverage first): TrxDataConsumer.cs (no direct test reference).
+- Last run: 1=12-22, 2=12-25, 4=12-25, 6=12-24.
