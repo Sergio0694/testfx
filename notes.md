@@ -236,3 +236,8 @@
 - ROOT CAUSE of "vanishing" Monthly Activity issue: repo has `has_issues: false`. Don't call create_issue; report via noop/report_missing_tool until issues are enabled. Task 5 is N/A meanwhile.
 - 11 open draft perf PRs (#6,11,15,18,20,23,26,30,33,35,37), none with comments; #37 has no check runs. Hold new micro-opt PRs until some are reviewed.
 - `./build.sh` (Debug) re-validated: 0 errors, ~5 min.
+
+## 2026-12-25 (run 51835967041)
+- Task 4: 11 PRs all draft, no human comments. Conflicts: #6, #11, #23, #30. Commented once on each (don't repeat): #6/#11 obsolete (CollectionAssert gone from main), #30 superseded (main has preferInterpretation), #23 still applicable, needs rebase.
+- PR diffs are blocked by integrity policy; don't retry. PR branches not available locally.
+- Task 7 skipped: Issues disabled. Still hold new micro-opt PRs until reviews happen.
