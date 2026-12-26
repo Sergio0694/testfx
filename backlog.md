@@ -253,3 +253,8 @@
 - 10 draft [test-improver] PRs (#8..#34) still open, no new activity; #17 #19 #25 #28 #32 dirty (branches not local). No new PR (queue full). Issues disabled.
 - Task 2 candidate (name-search only, verify indirect coverage first): TrxDataConsumer.cs (no direct test reference).
 - Last run: 1=12-22, 2=12-25, 4=12-25, 6=12-24.
+
+## Run 2026-12-26
+- Task 2: TrxDataConsumer.cs is NOT a gap: it defines TrxReportGenerator, covered by TrxConsumerBehaviorTests/TrxTests. Remove that candidate.
+- Task 4 (partial): PR #34 has no comments; 10 drafts still unreviewed. No new PR. Issues disabled.
+- Task 1 not revalidated this run.
