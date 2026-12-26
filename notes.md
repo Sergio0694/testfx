@@ -241,3 +241,8 @@
 - Task 4: 11 PRs all draft, no human comments. Conflicts: #6, #11, #23, #30. Commented once on each (don't repeat): #6/#11 obsolete (CollectionAssert gone from main), #30 superseded (main has preferInterpretation), #23 still applicable, needs rebase.
 - PR diffs are blocked by integrity policy; don't retry. PR branches not available locally.
 - Task 7 skipped: Issues disabled. Still hold new micro-opt PRs until reviews happen.
+
+## 2026-12-26 (run 51988223484)
+- Task 4 (light): #15,18,20,26,33,35,37 have no comments; #6,11,23,30 comment size suggests only our 12-25 note. No new comments posted; mergeability not rechecked.
+- Task 2 (light): AsynchronousMessageBus `.Any(...)` is init-only, not a hot path; skip. No new PR (backlog of unreviewed drafts).
+- Next: Task 1, or measure MTP discovery/execution end to end.
