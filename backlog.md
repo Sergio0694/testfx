@@ -258,3 +258,8 @@
 - Task 2: TrxDataConsumer.cs is NOT a gap: it defines TrxReportGenerator, covered by TrxConsumerBehaviorTests/TrxTests. Remove that candidate.
 - Task 4 (partial): PR #34 has no comments; 10 drafts still unreviewed. No new PR. Issues disabled.
 - Task 1 not revalidated this run.
+
+## Run 2026-12-27
+- Task 1: `./build.sh` (Debug) OK on main 2cf92e4, 0 errors, ~5 min (NU1902/NU1903 package warnings present). Tests not rerun.
+- Task 4: #8 #10 #13 #17 #19 #22 #25 #28 #32 #34 have no comments/reviews. Merge state not rechecked.
+- No new PRs (review queue). Issues disabled. Next: Task 2.
