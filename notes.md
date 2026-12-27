@@ -246,3 +246,8 @@
 - Task 4 (light): #15,18,20,26,33,35,37 have no comments; #6,11,23,30 comment size suggests only our 12-25 note. No new comments posted; mergeability not rechecked.
 - Task 2 (light): AsynchronousMessageBus `.Any(...)` is init-only, not a hot path; skip. No new PR (backlog of unreviewed drafts).
 - Next: Task 1, or measure MTP discovery/execution end to end.
+
+## Run 2026-12-27 (run 52152960672)
+- Task 1: `./build.sh -c Release` OK on 2cf92e4 (5m10s, 0 errors, 62 warnings).
+- Task 6 baseline: `dotnet artifacts/bin/MSTest.Analyzers.UnitTests/Release/net10.0/MSTest.Analyzers.UnitTests.dll --list-tests` (3051 tests): wall 431-453 ms (runs 2-6; cold 512), reported discovery 197 ms (last run only). Use for startup/discovery comparisons on same runner type only.
+- No new PRs (11 drafts still unreviewed). Monthly Activity skipped (Issues disabled).
