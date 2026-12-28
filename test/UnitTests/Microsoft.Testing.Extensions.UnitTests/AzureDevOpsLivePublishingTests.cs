@@ -1350,6 +1350,8 @@ public sealed class AzureDevOpsLivePublishingTests
     }
 
     [TestMethod]
+    // Each row buffers tens of MB several times over; running rows concurrently can get the host OOM-killed.
+    [DoNotParallelize]
     [DataRow(0L, true)]
     [DataRow(0L, false)]
     [DataRow(34_360_600L, true)]
