@@ -251,3 +251,8 @@
 - Task 1: `./build.sh -c Release` OK on 2cf92e4 (5m10s, 0 errors, 62 warnings).
 - Task 6 baseline: `dotnet artifacts/bin/MSTest.Analyzers.UnitTests/Release/net10.0/MSTest.Analyzers.UnitTests.dll --list-tests` (3051 tests): wall 431-453 ms (runs 2-6; cold 512), reported discovery 197 ms (last run only). Use for startup/discovery comparisons on same runner type only.
 - No new PRs (11 drafts still unreviewed). Monthly Activity skipped (Issues disabled).
+
+## Run 2026-12-28 (run 52408378583), main 2cf92e4
+- T4: 11 drafts still open, no new human activity. T7 skipped (Issues disabled).
+- Release build OK (5m35s). net10.0 warm --list-tests: Analyzers 3051 tests 455-463ms; MTP UT 4162 tests 477-527ms. MTP UT full run 15.4-16.5s; ~260ms overhead on --list-tests outside reported time.
+- Backlog (test speed, unverified cause): MTP UT per-test sum 55s on 4 cores; top20=31s. TaskExtensionsTests 13s (one test 5s, several 2s), AsyncMonitor_ShouldCorrectlyLock 3s. Check for fixed delays; measure wall time before/after.
