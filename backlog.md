@@ -263,3 +263,8 @@
 - Task 1: `./build.sh` (Debug) OK on main 2cf92e4, 0 errors, ~5 min (NU1902/NU1903 package warnings present). Tests not rerun.
 - Task 4: #8 #10 #13 #17 #19 #22 #25 #28 #32 #34 have no comments/reviews. Merge state not rechecked.
 - No new PRs (review queue). Issues disabled. Next: Task 2.
+
+## Run 2026-12-28
+- Tasks 2+4. main still 2cf92e4; 10 open [test-improver] PRs, 0 comments. No new PR (review queue).
+- Html/JUnit/Ctrf/AzureDevOps report projects: only models/registration lack direct type references in unit tests; not worth targeting.
+- Next: Task 3 only if queue shrinks/main moves; else noop quickly.
