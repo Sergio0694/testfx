@@ -256,3 +256,9 @@
 - T4: 11 drafts still open, no new human activity. T7 skipped (Issues disabled).
 - Release build OK (5m35s). net10.0 warm --list-tests: Analyzers 3051 tests 455-463ms; MTP UT 4162 tests 477-527ms. MTP UT full run 15.4-16.5s; ~260ms overhead on --list-tests outside reported time.
 - Backlog (test speed, unverified cause): MTP UT per-test sum 55s on 4 cores; top20=31s. TaskExtensionsTests 13s (one test 5s, several 2s), AsyncMonitor_ShouldCorrectlyLock 3s. Check for fixed delays; measure wall time before/after.
+
+## Run 2026-12-29 (run 52611672634), main 2cf92e4
+- Task 4: no PR activity since 12-25; no comments.
+- Task 2/3: draft PR from perf-assist/mtp-unit-test-delays (shorter waits in TaskExtensions/SystemAsyncMonitor tests). MTP unit tests net10 median 15.63s -> 12.93s (5 runs).
+- Technique: look for fixed Task.Delay/timeouts in unit tests.
+- Task 7 skipped (Issues disabled).
