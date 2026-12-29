@@ -13,20 +13,20 @@ public sealed class TaskExtensionsTests
     [TestMethod]
     public async Task TimeoutAfterAsync_Succeeds()
         => await Assert.ThrowsAsync<TimeoutException>(async () =>
-            await Task.Delay(TimeSpan.FromSeconds(60), TestContext.CancellationToken).TimeoutAfterAsync(TimeSpan.FromSeconds(2)));
+            await Task.Delay(TimeSpan.FromSeconds(60), TestContext.CancellationToken).TimeoutAfterAsync(TimeSpan.FromMilliseconds(100)));
 
     [TestMethod]
     public async Task TimeoutAfterAsync_CancellationToken_Succeeds()
         => await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await Task.Delay(TimeSpan.FromSeconds(60), TestContext.CancellationToken).TimeoutAfterAsync(
                 TimeSpan.FromSeconds(30),
-                new CancellationTokenSource(TimeSpan.FromSeconds(2)).Token));
+                new CancellationTokenSource(TimeSpan.FromMilliseconds(100)).Token));
 
     [TestMethod]
     public async Task TimeoutAfterAsync_CancellationTokenNone_Succeeds()
         => await Assert.ThrowsAsync<TimeoutException>(async () =>
             await Task.Delay(TimeSpan.FromSeconds(60), TestContext.CancellationToken).TimeoutAfterAsync(
-                TimeSpan.FromSeconds(2),
+                TimeSpan.FromMilliseconds(100),
                 CancellationToken.None));
 
     [TestMethod]
@@ -47,7 +47,7 @@ public sealed class TaskExtensionsTests
     {
         CancellationTokenSource cancellationTokenSource = new();
         CancellationToken cancelToken = cancellationTokenSource.Token;
-        Task<string> task = Task.Run(async () => await DoSomething().WithCancellationAsync(cancelToken), cancelToken);
+        Task<string> task = Task.Run(async () => await DoSomething(TimeSpan.FromSeconds(1)).WithCancellationAsync(cancelToken), cancelToken);
 #pragma warning disable VSTHRD103 // Call async methods when in an async method
         cancellationTokenSource.Cancel();
 #pragma warning restore VSTHRD103 // Call async methods when in an async method
@@ -60,14 +60,14 @@ public sealed class TaskExtensionsTests
     {
         CancellationTokenSource cancellationTokenSource = new();
         CancellationToken cancelToken = cancellationTokenSource.Token;
-        await Task.Delay(TimeSpan.FromSeconds(1), cancelToken).WithCancellationAsync(cancelToken);
+        await Task.Delay(TimeSpan.FromMilliseconds(100), cancelToken).WithCancellationAsync(cancelToken);
     }
 
     [TestMethod]
     public async Task CancellationAsync_NonCanceledWithArgument_Succeeds()
     {
         CancellationTokenSource cancellationTokenSource = new();
-        Assert.AreEqual("Hello", await DoSomething().WithCancellationAsync(cancellationTokenSource.Token));
+        Assert.AreEqual("Hello", await DoSomething(TimeSpan.FromMilliseconds(100)).WithCancellationAsync(cancellationTokenSource.Token));
     }
 
     [TestMethod]
@@ -99,11 +99,12 @@ public sealed class TaskExtensionsTests
     public async Task CancellationAsyncWithReturnValue_ObserveException_Succeeds()
     {
         TaskCompletionSource<bool> exceptionThrown = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<bool> throwException = new(TaskCreationOptions.RunContinuationsAsynchronously);
         using CancellationTokenSource cancellationTokenSource = new();
         CancellationToken token = cancellationTokenSource.Token;
         Task<int> task = Task.Run(async () =>
         {
-            await Task.Delay(TimeSpan.FromSeconds(5), TestContext.CancellationToken);
+            await throwException.Task;
             try
             {
                 return 2;
@@ -122,13 +123,14 @@ public sealed class TaskExtensionsTests
 #pragma warning restore VSTHRD103 // Call async methods when in an async method
         OperationCanceledException ex = await Assert.ThrowsAsync<OperationCanceledException>(async () => await task);
         Assert.AreEqual(token, ex.CancellationToken);
+        throwException.SetResult(true);
         Task completedTask = await Task.WhenAny(exceptionThrown.Task, Task.Delay(TimeSpan.FromSeconds(30), TestContext.CancellationToken));
         Assert.AreSame(exceptionThrown.Task, completedTask, "Inner task did not reach the exception-throw point within the allotted time.");
     }
 
-    private static async Task<string> DoSomething()
+    private static async Task<string> DoSomething(TimeSpan delay)
     {
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        await Task.Delay(delay);
         return "Hello";
     }
 }

@@ -24,7 +24,7 @@ public sealed class SystemAsyncMonitorTests
 
         await Task.WhenAll([.. tasks]);
 
-        Assert.IsGreaterThanOrEqualTo(2900, stopwatch.ElapsedMilliseconds);
+        Assert.IsGreaterThanOrEqualTo(500, stopwatch.ElapsedMilliseconds);
 
         async Task TestLock()
         {
@@ -36,7 +36,7 @@ public sealed class SystemAsyncMonitorTests
                 }
 
                 lockState = true;
-                await Task.Delay(1000, TestContext.CancellationToken);
+                await Task.Delay(200, TestContext.CancellationToken);
                 lockState = false;
             }
         }
