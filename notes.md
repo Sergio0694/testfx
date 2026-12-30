@@ -262,3 +262,8 @@
 - Task 2/3: draft PR from perf-assist/mtp-unit-test-delays (shorter waits in TaskExtensions/SystemAsyncMonitor tests). MTP unit tests net10 median 15.63s -> 12.93s (5 runs).
 - Technique: look for fixed Task.Delay/timeouts in unit tests.
 - Task 7 skipped (Issues disabled).
+
+## Run 2026-12-30 (run 52832505271), main 2cf92e4
+- T4: #42 has no check runs/comments/reviews; main unchanged. No pushes/comments.
+- T2 (grep-only): fixed-delay scan of test/UnitTests found no clear new target; many hits are analyzer source strings or WhenAny timeout guards; helper waits likely covered by #42 (unverified). Not measured.
+- T7 skipped (Issues disabled). No new PRs while drafts await review.
