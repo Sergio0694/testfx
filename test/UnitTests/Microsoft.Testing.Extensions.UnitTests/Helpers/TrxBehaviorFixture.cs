@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Collections.Concurrent;
+
 using Microsoft.Testing.Extensions.TrxReport.Abstractions;
 using Microsoft.Testing.Platform.Capabilities.TestFramework;
 using Microsoft.Testing.Platform.Configurations;
@@ -48,10 +50,10 @@ internal sealed class TrxBehaviorFixture : IDisposable
         Logger.Setup(value => value.IsEnabled(It.IsAny<LogLevel>())).Returns(true);
         Logger.Setup(value => value.Log(
             It.IsAny<LogLevel>(), It.IsAny<string>(), It.IsAny<Exception>(), It.IsAny<Func<string, Exception?, string>>()))
-            .Callback<LogLevel, string, Exception?, Func<string, Exception?, string>>((level, message, error, _) => Logs.Add((level, message, error)));
+            .Callback<LogLevel, string, Exception?, Func<string, Exception?, string>>((level, message, error, _) => Logs.Enqueue((level, message, error)));
         Logger.Setup(value => value.LogAsync(
             It.IsAny<LogLevel>(), It.IsAny<string>(), It.IsAny<Exception>(), It.IsAny<Func<string, Exception?, string>>()))
-            .Callback<LogLevel, string, Exception?, Func<string, Exception?, string>>((level, message, error, _) => Logs.Add((level, message, error)))
+            .Callback<LogLevel, string, Exception?, Func<string, Exception?, string>>((level, message, error, _) => Logs.Enqueue((level, message, error)))
             .Returns(Task.CompletedTask);
         FileSystem.Setup(value => value.ExistDirectory(It.IsAny<string>())).Returns(true);
         FileSystem.Setup(value => value.CreateDirectory(It.IsAny<string>())).Returns<string>(path => path);
@@ -151,7 +153,7 @@ internal sealed class TrxBehaviorFixture : IDisposable
 
     public List<string> Events { get; } = [];
 
-    public List<(LogLevel Level, string Message, Exception? Error)> Logs { get; } = [];
+    public ConcurrentQueue<(LogLevel Level, string Message, Exception? Error)> Logs { get; } = new();
 
     public List<(IDataProducer Producer, IData Data)> Publications { get; } = [];
 

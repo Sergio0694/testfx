@@ -263,7 +263,7 @@ internal sealed class TrxInProcessProtocolFixture : IAsyncDisposable
     {
         lock (_logSync)
         {
-            Memory.Logs.Add((level, message, error));
+            Memory.Logs.Enqueue((level, message, error));
         }
     }
 
