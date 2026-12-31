@@ -1358,6 +1358,7 @@ public sealed class AzureDevOpsLivePublishingTests
     [DataRow((75L * 1024 * 1024) - 1, false)]
     [DataRow(75L * 1024 * 1024, true)]
     [DataRow(75L * 1024 * 1024, false)]
+    [DoNotParallelize] // Each near-limit upload buffers hundreds of MB; concurrent rows can exhaust memory.
     public async Task AzureDevOpsTestResultsClient_AttachmentAtOrBelowSizeLimitIsUploaded(long size, bool runAttachment)
     {
         using TestDirectory directory = CreateTestDirectory();
