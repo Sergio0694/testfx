@@ -249,28 +249,8 @@
 - Task 6: infra adequate (coverage.config generation, Cobertura merge/publish in Azure Pipelines, weekly Stryker + mutation-test-improver). No proposal; don't recheck soon.
 - Last run per task: 1=12-22, 2=12-23, 4=12-24, 6=12-24. Task 3 waits for review queue to shrink.
 
-## Run 2026-12-25 (Tasks 4, 2)
-- 10 draft [test-improver] PRs (#8..#34) still open, no new activity; #17 #19 #25 #28 #32 dirty (branches not local). No new PR (queue full). Issues disabled.
-- Task 2 candidate (name-search only, verify indirect coverage first): TrxDataConsumer.cs (no direct test reference).
-- Last run: 1=12-22, 2=12-25, 4=12-25, 6=12-24.
-
-## Run 2026-12-26
-- Task 2: TrxDataConsumer.cs is NOT a gap: it defines TrxReportGenerator, covered by TrxConsumerBehaviorTests/TrxTests. Remove that candidate.
-- Task 4 (partial): PR #34 has no comments; 10 drafts still unreviewed. No new PR. Issues disabled.
-- Task 1 not revalidated this run.
-
-## Run 2026-12-27
-- Task 1: `./build.sh` (Debug) OK on main 2cf92e4, 0 errors, ~5 min (NU1902/NU1903 package warnings present). Tests not rerun.
-- Task 4: #8 #10 #13 #17 #19 #22 #25 #28 #32 #34 have no comments/reviews. Merge state not rechecked.
-- No new PRs (review queue). Issues disabled. Next: Task 2.
-
-## Run 2026-12-28
-- Tasks 2+4. main still 2cf92e4; 10 open [test-improver] PRs, 0 comments. No new PR (review queue).
-- Html/JUnit/Ctrf/AzureDevOps report projects: only models/registration lack direct type references in unit tests; not worth targeting.
-- Next: Task 3 only if queue shrinks/main moves; else noop quickly.
-
-## Run 2026-12-29 (Task 4)
-- main 2cf92e4; same 10 [test-improver] PRs, updated_at unchanged since September. No new PR (review queue). Issues list empty.
-
-## Run 2026-12-30 (Task 4)
-- Same 10 [test-improver] PRs, updated_at unchanged; issues list empty (Task 7 skipped). No new PR.
+## Runs 2026-12-25..31 (compact)
+- main unchanged at 2cf92e4; 10 draft [test-improver] PRs (#8..#34) unreviewed; no new PRs while queue is large. Issues disabled (no Tasks 5/7).
+- Not gaps: TrxDataConsumer.cs (covered by TrxConsumerBehaviorTests); Html/JUnit/Ctrf/AzDO report models/registration.
+- `./build.sh` validated 12-27.
+- Next: Task 3 only if queue shrinks or main moves; else noop quickly.
