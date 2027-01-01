@@ -349,27 +349,6 @@ pushes to fix it (confirmed not caused by PR content across multiple content var
 - Task 4: 8 open draft efficiency PRs (#7,9,12,16,21,24,27,31), 0 comments. Task 5: no open issues.
 - No new PR, to avoid pile-up. TypeCache benchmark (Task 6) still open; wait until some PRs are merged/closed.
 
-## 2026-12-24 run 51486344149
-- Checked: 0 open issues, 8 efficiency PRs open with 0 comments, main unchanged (2cf92e4). No-op.
-- If unchanged next run, noop again without rescanning.
-
-## 2026-12-25 run 51704137450
-- Unchanged: 0 open issues, 8 efficiency PRs with 0 comments, main 2cf92e4. No-op; no Task 7 issue (issues disabled).
-
-## 2026-12-26 run 51879253723
-- Unchanged: main 2cf92e4, 0 open issues, 8 efficiency PRs without new activity. No-op.
-
-## 2026-12-27 run 52035123536
-- Unchanged: main 2cf92e4, 0 open issues, 8 efficiency PRs without new activity. No-op.
-
-## 2026-12-28 run 52203902765
-- Unchanged: main 2cf92e4, 0 open issues, same 8 efficiency PRs (no updated_at change). No-op.
-
-## 2026-12-29 run 52445077703
-- Unchanged: main 2cf92e4, 0 open issues, same 8 efficiency PRs with 0 comments. No-op.
-
-## 2026-12-30 run 52660847409
-- Unchanged: main 2cf92e4, 0 open issues, same 8 efficiency PRs (#7,9,12,16,21,24,27,31; 0 comments). No-op.
-
-## 2026-12-31 run 52882248268
-- Unchanged: main 2cf92e4, 0 open issues, same 8 efficiency PRs (0 comments). No-op.
+## No-op runs 2026-12-24 to 2027-01-01 (latest run 53073472038)
+- Unchanged: main 2cf92e4, 0 open issues, same 8 efficiency PRs (#7,9,12,16,21,24,27,31; 0 comments).
+- Issues disabled, so no Task 7 issue. If unchanged next run, noop without rescanning.
