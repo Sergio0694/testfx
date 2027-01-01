@@ -254,3 +254,5 @@
 - Not gaps: TrxDataConsumer.cs (covered by TrxConsumerBehaviorTests); Html/JUnit/Ctrf/AzDO report models/registration.
 - `./build.sh` validated 12-27.
 - Next: Task 3 only if queue shrinks or main moves; else noop quickly.
+
+- 2027-01-01: main 2cf92e4 unchanged, #8..#34 drafts still open, Issues disabled; noop.
