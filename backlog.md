@@ -256,3 +256,4 @@
 - Next: Task 3 only if queue shrinks or main moves; else noop quickly.
 
 - 2027-01-01: main 2cf92e4 unchanged, #8..#34 drafts still open, Issues disabled; noop.
+- 2027-01-02: main 2cf92e4 unchanged, [test-improver] drafts #8..#34 still open with 0 comments, Issues disabled; noop.
