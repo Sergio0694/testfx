@@ -1350,6 +1350,8 @@ public sealed class AzureDevOpsLivePublishingTests
     }
 
     [TestMethod]
+    // Each near-limit row holds several copies of the base64 payload; running them concurrently can get the test host OOM-killed.
+    [DoNotParallelize]
     [DataRow(0L, true)]
     [DataRow(0L, false)]
     [DataRow(34_360_600L, true)]
